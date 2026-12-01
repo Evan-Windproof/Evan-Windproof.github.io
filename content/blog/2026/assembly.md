@@ -1,8 +1,8 @@
 ---
 title: 'x86_64汇编学习网站'
 description: '自己用Codex做的'
-date: 2026-12-1
-updated: 2026-12-1
+date: 2026-12-01
+updated: 2026-12-01
 tags: [技术, 开源, 教学]
 category: 网站推荐
 slug: assembly
