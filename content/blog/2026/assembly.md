@@ -14,7 +14,7 @@ language: zh-CN
 
 名称：汇编学习实验室
 
-利用Codex开发的C语言学习网站，托管在GitHub并且完全免费开源、无广。
+汇编语言学习网站，托管在GitHub并且完全免费开源、无广。
 
 ![网站截图](https://ik.imagekit.io/lp7vr9041i/blog/Projects/assembly.webp)
 
@@ -32,6 +32,6 @@ language: zh-CN
 
 完全零编程基础小白。
 
-##链接##
+##链接
 
-<https://https://assembly.evanwindproof.top>
+<https://assembly.evanwindproof.top>
