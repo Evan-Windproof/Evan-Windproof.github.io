@@ -1,8 +1,8 @@
 ---
 title: 'AI内容管理协议（ACMP）'
 description: 'ACMP（AI Content Management Protocol）是一套面向互联网社区的开放式、标准化、可自由采用的 AI 内容治理框架。'
-date: 2026-11-23
-updated: 2026-11-23
+date: 2026-12-08
+updated: 2026-12-08
 tags: [公告, AI, 项目, 技术]
 category: 项目
 slug: blog-opening-aelthoren
