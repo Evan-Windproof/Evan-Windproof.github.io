@@ -5,7 +5,7 @@ date: 2026-12-08
 updated: 2026-12-08
 tags: [公告, AI, 项目, 技术]
 category: 项目
-slug: blog-opening-aelthoren
+slug: acmp
 draft: false
 language: zh-CN
 ---
