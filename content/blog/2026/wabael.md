@@ -1,6 +1,6 @@
 ---
 title: 'WabAEL——一个Linux纯文本浏览器'
-description: 'WabAEL 1.0.0介绍、下载安装及使用方式'
+description: 'WabAEL 1.0.1介绍、下载安装及使用方式'
 date: 2026-12-14
 updated: 2026-12-14
 tags: [技术, 开源, 项目, Linux, 浏览器]
@@ -24,7 +24,7 @@ language: zh-CN
 
 是否使用AI开发：是，前期主要使用Codex开发，Phase 8的版本管理、文档和发行准备则由我自己在Arch Linux上操作完成，AI辅助指导。
 
-目前版本：1.0.0
+目前版本：1.0.1
 
 WabAEL这个名字是由Wab和AEL组成的，Wab来自Web，AEL则是我另一个浏览器项目[Aelthoren](https://github.com/Evan-Windproof/Aelthoren)的前三个字母。不过这两个项目是独立的，WabAEL并不使用Gecko或者Chromium内核。
 
@@ -38,11 +38,52 @@ WabAEL这个名字是由Wab和AEL组成的，Wab来自Web，AEL则是我另一�
 
 ## 下载安装
 
-[GitHub Release](https://github.com/Evan-Windproof/WabAEL/releases/tag/v1.0.0)中提供了源码压缩包、Arch Linux x86_64预编译程序及SHA-256校验文件。
+[GitHub Release](https://github.com/Evan-Windproof/WabAEL/releases/tag/v1.0.1)中现在已经提供五个Linux发行版的预编译程序，不需要所有用户都从源码编译。
 
-如果使用其他Linux发行版，我建议先从源码编译。不同发行版的动态链接库版本不一定相同，Arch上编译的程序并不一定能在Ubuntu上直接运行。
+### 直接下载（推荐）
 
-### 安装依赖
+| 发行版 | 下载 |
+| --- | --- |
+| Arch Linux | [x86_64](https://github.com/Evan-Windproof/WabAEL/releases/download/v1.0.1/wabael-1.0.1-arch-linux-x86_64.tar.gz) |
+| Debian 13 | [x86_64](https://github.com/Evan-Windproof/WabAEL/releases/download/v1.0.1/wabael-1.0.1-debian-13-x86_64.tar.gz) |
+| Ubuntu 24.04 LTS | [x86_64](https://github.com/Evan-Windproof/WabAEL/releases/download/v1.0.1/wabael-1.0.1-ubuntu-24.04-lts-x86_64.tar.gz) |
+| Fedora 43 | [x86_64](https://github.com/Evan-Windproof/WabAEL/releases/download/v1.0.1/wabael-1.0.1-fedora-43-x86_64.tar.gz) |
+| openSUSE Tumbleweed | [x86_64](https://github.com/Evan-Windproof/WabAEL/releases/download/v1.0.1/wabael-1.0.1-opensuse-tumbleweed-x86_64.tar.gz) |
+
+[源码压缩包](https://github.com/Evan-Windproof/WabAEL/releases/download/v1.0.1/wabael-1.0.1-source.tar.gz) · [SHA256SUMS](https://github.com/Evan-Windproof/WabAEL/releases/download/v1.0.1/SHA256SUMS)
+
+下载与你的发行版及CPU架构相符的压缩包，解压后进入目录运行即可。以Arch Linux为例，在下载目录执行：
+
+```bash
+tar -xzf wabael-1.0.1-arch-linux-x86_64.tar.gz
+cd wabael-1.0.1-arch-linux-x86_64
+./wabael
+```
+
+不需要root权限，也不需要编译。如果想在任意目录使用 `wabael` 指令，可以在解压目录执行：
+
+```bash
+install -Dm755 wabael "$HOME/.local/bin/wabael"
+install -Dm644 wabael.1 "$HOME/.local/share/man/man1/wabael.1"
+```
+
+确保 `~/.local/bin` 已加入PATH。也可以直接用 `man -l wabael.1` 查看解压目录内的手册。
+
+这些是动态链接的x86_64程序，并不是通用Linux二进制文件。系统仍需要兼容的libcurl、libxml2、ncursesw、terminfo及CA证书。如果出现共享库版本不匹配，建议从源码编译。Fedora和openSUSE的精简环境还需要对应的字符编码转换模块（见下文）。
+
+如果下载了SHA256SUMS，可在压缩包所在目录执行（以Arch版本为例）：
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+确认所下载文件显示OK。
+
+### 从源码编译
+
+如果使用其他发行版、其他CPU架构或预编译程序无法运行，可以尝试从源码编译（其他架构尚未验证）。
+
+#### 安装依赖
 
 Arch Linux：
 
@@ -56,12 +97,24 @@ Debian / Ubuntu：
 sudo apt install build-essential git pkg-config libcurl4-openssl-dev libxml2-dev libncurses-dev ca-certificates
 ```
 
-目前Arch Linux已经经过我的实机测试，Debian 13也有此前的CI测试记录。Ubuntu及其他发行版的进一步兼容性测试还在进行中。
-
-### 编译及安装
+Fedora：
 
 ```bash
-git clone --branch v1.0.0 https://github.com/Evan-Windproof/WabAEL.git
+sudo dnf install gcc make git pkgconf-pkg-config libcurl-devel libxml2-devel ncurses-devel glibc-gconv-extra ca-certificates
+```
+
+openSUSE Tumbleweed：
+
+```bash
+sudo zypper install gcc make git pkg-config libcurl-devel libxml2-devel ncurses-devel glibc-gconv-modules-extra ca-certificates
+```
+
+如果需要运行 `make test`，还需要Python 3和OpenSSL命令行工具。
+
+#### 编译及安装
+
+```bash
+git clone --branch v1.0.1 https://github.com/Evan-Windproof/WabAEL.git
 cd WabAEL
 make && sudo make install
 ```
@@ -77,6 +130,14 @@ make PREFIX="$HOME/.local" install
 这种方式需要确保 `~/.local/bin` 已加入PATH。
 
 AUR发布暂时搁置，因为AUR目前暂停了新账户注册。
+
+## 关于1.0.1
+
+1.0.1主要解决Linux发行版之间的兼容性问题。修复了旧版libcurl的网页锚点跳转异常，也解决了Fedora和openSUSE精简环境缺少Shift_JIS字符编码转换模块的问题。
+
+目前Arch Linux、Debian 13、Ubuntu 24.04 LTS、Fedora 43和openSUSE Tumbleweed均已通过容器环境中的编译、自动化测试及安装卸载测试。Arch Linux还有我此前的实机测试记录，其他发行版不代表已经过实机测试。
+
+另外，现在每次推送新的版本标签，GitHub Actions就会自动编译、测试、生成各发行版的压缩包及SHA-256校验文件，最后生成Release草稿，不需要我每次手动打包。
 
 ## 使用方式
 
@@ -156,7 +217,7 @@ wabael --help
 man wabael
 ```
 
-卸载时，在原来的源码目录执行 `sudo make uninstall`。用户级安装则执行 `make PREFIX="$HOME/.local" uninstall`，个人配置及浏览数据不会被删除。
+卸载时，在原来的源码目录执行 `sudo make uninstall`。用户级安装则执行 `make PREFIX="$HOME/.local" uninstall`，个人配置及浏览数据不会被删除。如果使用上文的install命令安装预编译版，可执行 `rm -f "$HOME/.local/bin/wabael" "$HOME/.local/share/man/man1/wabael.1"` 卸载。
 
 ## 性能
 
@@ -170,7 +231,7 @@ Phase 7在Debian 13.7 x86-64测试环境中的部分数据：
 | 16个标签页RSS | 8192 KiB |
 | 启动至主页（中位数） | 13.603 ms |
 
-这并不是所有网页的固定内存占用，也不包括所有运行依赖的安装体积。数据来自0.7.0-dev，并非重新测量的1.0.0。[完整测试记录](https://github.com/Evan-Windproof/WabAEL/blob/v1.0.0/docs/BENCHMARKS.md)。
+这并不是所有网页的固定内存占用，也不包括所有运行依赖的安装体积。数据来自0.7.0-dev，并非重新测量的1.0.1。[完整测试记录](https://github.com/Evan-Windproof/WabAEL/blob/v1.0.0/docs/BENCHMARKS.md)。
 
 ## 杂谈
 
@@ -182,4 +243,4 @@ WabAEL并不支持JavaScript，也没有完整的CSS渲染，更不可能完整�
 
 GitHub：<https://github.com/Evan-Windproof/WabAEL>
 
-下载：<https://github.com/Evan-Windproof/WabAEL/releases/tag/v1.0.0>
+下载：<https://github.com/Evan-Windproof/WabAEL/releases/tag/v1.0.1>
